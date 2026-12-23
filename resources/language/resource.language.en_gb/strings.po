@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Language: en_GB\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30000"
+msgid "Playback"
+msgstr ""
+
+msgctxt "#30001"
+msgid "Picture quality"
+msgstr ""
+
+msgctxt "#30002"
+msgid "Applies to the next channel or film. \"Best for this device\" uses 1080p, or 720p on a Raspberry Pi with a weak power supply."
+msgstr ""
+
+msgctxt "#30003"
+msgid "Greek subtitles for foreign sound"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Turns Greek subtitles on when the sound is foreign, and off when it is Greek."
+msgstr ""
+
+msgctxt "#30010"
+msgid "Best for this device"
+msgstr ""
+
+msgctxt "#30011"
+msgid "1080p"
+msgstr ""
+
+msgctxt "#30012"
+msgid "720p"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Adapts to the line"
+msgstr ""

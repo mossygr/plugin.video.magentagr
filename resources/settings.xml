@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+  <section id="plugin.video.magentagr">
+    <category id="playback" label="30000">
+      <group id="1">
+        <setting id="quality" type="string" label="30001" help="30002">
+          <level>0</level>
+          <default>device</default>
+          <constraints>
+            <options>
+              <option label="30010">device</option>
+              <option label="30011">1080p</option>
+              <option label="30012">720p</option>
+              <option label="30013">auto</option>
+            </options>
+          </constraints>
+          <control type="spinner" format="string"/>
+        </setting>
+        <setting id="subtitles" type="boolean" label="30003" help="30004">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
+      </group>
+    </category>
+  </section>
+</settings>

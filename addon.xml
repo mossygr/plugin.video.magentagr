@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon id="plugin.video.magentagr" name="MagentaTV GR (unofficial)" version="0.5.0" provider-name="mossygr">
+  <requires>
+    <import addon="xbmc.python" version="3.0.1"/>
+    <import addon="inputstream.adaptive" version="21.0.0"/>
+    <import addon="script.module.inputstreamhelper" version="0.6.0"/>
+    <import addon="script.module.pyqrcode" version="1.2.1"/>
+  </requires>
+  <extension point="xbmc.python.pluginsource" library="main.py"><provides>video</provides></extension>
+  <extension point="xbmc.service" library="service.py"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Watch your own Greek MagentaTV subscription</summary>
+    <summary lang="el_GR">Δες τη δική σου συνδρομή MagentaTV</summary>
+    <description lang="en_GB">Live channels, 7-day replay, films and series of your own subscription. Sign in by scanning a QR code with the Telekom app. No password is requested or stored.</description>
+    <description lang="el_GR">Ζωντανά κανάλια, replay 7 ημερών, ταινίες και σειρές της δικής σου συνδρομής. Σύνδεση με σάρωση QR από την εφαρμογή Telekom. Δεν ζητά και δεν αποθηκεύει κωδικό.</description>
+    <disclaimer lang="en_GB">Unofficial. Not affiliated with or approved by Deutsche Telekom, COSMOTE TELEKOM or MagentaTV. An active subscription is required.</disclaimer>
+    <disclaimer lang="el_GR">Ανεπίσημο. Δεν συνδέεται με την Deutsche Telekom, την COSMOTE TELEKOM ή το MagentaTV και δεν έχει την έγκρισή τους. Απαιτεί ενεργή συνδρομή.</disclaimer>
+    <platform>linux</platform>
+    <source>https://github.com/mossygr/plugin.video.magentagr</source>
+    <assets><icon>resources/icon.png</icon></assets>
+  </extension>
+</addon>
