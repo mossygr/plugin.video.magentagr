@@ -16,6 +16,7 @@
     <disclaimer lang="en_GB">Unofficial. Not affiliated with or approved by Deutsche Telekom, COSMOTE TELEKOM or MagentaTV. An active subscription is required.</disclaimer>
     <disclaimer lang="el_GR">Ανεπίσημο. Δεν συνδέεται με την Deutsche Telekom, την COSMOTE TELEKOM ή το MagentaTV και δεν έχει την έγκρισή τους. Απαιτεί ενεργή συνδρομή.</disclaimer>
     <platform>all</platform>
+    <license>MIT</license>
     <source>https://github.com/mossygr/plugin.video.magentagr</source>
     <assets><icon>resources/icon.png</icon></assets>
   </extension>

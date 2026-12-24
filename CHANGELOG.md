@@ -3,6 +3,7 @@
 ## 0.6.0 (2026-12-24)
 
 - Installs on Windows, Android, macOS and Linux. Only the Raspberry Pi has been tested.
+- MIT licence.
 
 ## 0.5.1 (2026-12-24)
 
