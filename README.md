@@ -17,7 +17,7 @@
 
 ## Τι χρειάζεται
 
-- Kodi 21 (Omega) σε Linux. Έχει δοκιμαστεί μόνο σε Raspberry Pi 4 με Debian 13.
+- Kodi 21 (Omega) ή νεότερο. Εγκαθίσταται σε Windows, Android, macOS και Linux, αλλά έχει δοκιμαστεί μόνο σε Raspberry Pi 4 με Debian 13.
 - InputStream Adaptive. Σε Debian και Raspberry Pi OS: `sudo apt install kodi-inputstream-adaptive`
 - Widevine. Αν λείπει, το πρόσθετο προτείνει να το εγκαταστήσει με το InputStream Helper.
 - Ενεργή συνδρομή MagentaTV και την εφαρμογή Telekom στο κινητό.
@@ -65,4 +65,4 @@
 
 Unofficial Kodi add-on for **your own** Greek MagentaTV subscription: live channels, 7-day replay, start-over, films, series, search and automatic Greek subtitles. You sign in by scanning a QR code with the Telekom app, and no password is requested or stored. Rentals and purchases are never listed or opened. Nothing is downloaded and content protection is not bypassed: Widevine decrypts with the licence that the service issues to your subscription.
 
-Requires Kodi 21 on Linux, InputStream Adaptive and Widevine. Tested only on a Raspberry Pi 4 with Debian 13. The menus are in Greek. Not affiliated with or approved by Deutsche Telekom, COSMOTE TELEKOM or MagentaTV.
+Requires Kodi 21 or newer, InputStream Adaptive and Widevine. Installs on Windows, Android, macOS and Linux, but has only been tested on a Raspberry Pi 4 with Debian 13. The menus are in Greek. Not affiliated with or approved by Deutsche Telekom, COSMOTE TELEKOM or MagentaTV.
