@@ -311,9 +311,9 @@ class Magenta(unittest.TestCase):
         self.api.save_subtitles([])
         self.assertFalse(Path(paths[0]).exists())
 
-    def test_greek_subtitles(self):
+    def test_greek_track(self):
         for audio, tracks, index in (('eng', ['eng', 'gre'], 1), ('gre', ['gre'], None), ('eng', ['eng'], None), ('', ['gre'], None)):
-            self.assertEqual(magenta.greek_subtitles(audio, tracks), index)
+            self.assertEqual(magenta.greek_track(audio, [dict(index=i, language=x) for i, x in enumerate(tracks)]), index)
 
     def test_best_height(self):
         for throttled, wanted, height in (('throttled=0x0', '', '1080p'), ('throttled=0x50005', '', '720p'), ('throttled=0x50000', '', '720p'), ('', '', '720p'), (None, '', '1080p'), (None, 'device', '1080p'),
@@ -439,7 +439,7 @@ class Menu(unittest.TestCase):
         with patch.dict(sys.modules, fake), patch.object(magenta, 'Client', return_value=self.api), \
                 patch('subprocess.run', side_effect=FileNotFoundError):
             exec(compile((ROOT / 'main.py').read_text(encoding='utf-8'), 'main.py', 'exec'), space)
-            space['show_subtitles'] = self.subtitles = Mock()
+            self.prefer_greek, space['prefer_greek'] = space['prefer_greek'], Mock()
             space['run'](1, dict(parse_qsl(query)))
         self.gui, self.plugin, self.helper, self.addon = gui, plugin, helper, addon
         return [(c.args[2].label, dict(parse_qsl(urlsplit(c.args[1]).query)), c.args[3])
@@ -492,16 +492,42 @@ class Menu(unittest.TestCase):
 
     def test_play_uses_settings(self):
         (self.home / 'cdm' / 'libwidevinecdm.so').touch()
-        for quality, height, subtitles in (('', '1080p', ''), ('720p', '720p', 'false'), ('auto', None, 'true')):
-            self.settings.update(quality=quality, subtitles=subtitles)
+        for quality, height in (('', '1080p'), ('720p', '720p'), ('auto', None)):
+            self.settings.update(quality=quality)
             self.open('action=play&channel=X1')
             handle, good, item = self.plugin.setResolvedUrl.call_args.args
             values = dict(c.args for c in item.setProperty.call_args_list)
             self.assertTrue(good)
             self.assertEqual(values.get('inputstream.adaptive.chooser_resolution_max'), height)
-            self.assertEqual(self.subtitles.called, subtitles != 'false')
             self.helper.Helper().check_inputstream.assert_not_called()
         self.assertEqual(json.loads(self.props['magentagr.lock']), {'id': 'L'})
+
+    def test_prefer_greek(self):
+        self.open('action=settings')
+        calls = []
+        for sound, texts, voices, settings, expected in (
+                ('eng', ['eng', 'gre'], ['eng', 'gre'], {}, [('text', 1), ('show', True)]),
+                ('eng', [], ['eng', 'gre'], {}, [('voice', 1), ('show', False)]),  # like Disney Channel
+                ('eng', [], ['eng', 'gre'], {'greek_sound': 'false'}, []),
+                ('eng', ['gre'], ['eng', 'gre'], {'subtitles': 'false'}, [('voice', 1)]),
+                ('gre', ['gre'], ['gre'], {}, [('show', False)]),
+                ('eng', ['eng'], ['eng'], {}, []),
+                ('eng', ['gre'], ['eng', 'gre'], {'subtitles': 'false', 'greek_sound': 'false'}, [])):
+            calls.clear()
+            self.settings.clear()
+            self.settings.update(settings)
+            tracks = lambda names: [dict(index=i, language=x) for i, x in enumerate(names)]
+            answers = {'Player.GetActivePlayers': [{'type': 'video', 'playerid': 1}],
+                       'Player.GetProperties': dict(currentaudiostream={'language': sound}, subtitles=tracks(texts),
+                                                    audiostreams=tracks(voices))}
+            self.kodi.executeJSONRPC = lambda text: json.dumps({'result': answers[json.loads(text)['method']]})
+            self.kodi.Monitor().waitForAbort.return_value = False
+            self.kodi.Player.return_value = Mock(
+                getPlayingFile=lambda: 'https://x/a.mpd|h', getTime=lambda: 1,
+                setSubtitleStream=lambda i: calls.append(('text', i)), setAudioStream=lambda i: calls.append(('voice', i)),
+                showSubtitles=lambda on: calls.append(('show', on)))
+            self.prefer_greek('https://x/a.mpd', lambda: True)
+            self.assertEqual(calls, expected)
 
     def test_missing_widevine(self):
         self.open('action=play&channel=X1')

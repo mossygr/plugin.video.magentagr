@@ -704,11 +704,11 @@ def parse_subtitles(root):
     return list(result.values())
 
 
-def greek_subtitles(audio, subtitles):
-    """Index of the Greek subtitles for foreign sound, else None. Takes Kodi's language codes."""
+def greek_track(audio, tracks):
+    """The Greek one of Kodi's subtitle or sound tracks when the sound is foreign, else None."""
     if not audio or audio.lower() in GREEK:
         return None
-    return next((i for i, name in enumerate(subtitles) if name.lower() in GREEK), None)
+    return next((x['index'] for x in tracks if (x.get('language') or '').lower() in GREEK), None)
 
 
 def parse_smil(raw, status=200):

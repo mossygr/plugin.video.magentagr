@@ -295,8 +295,11 @@ def widevine_ready():
     return bool(inputstreamhelper.Helper('mpd', drm='com.widevine.alpha').check_inputstream())
 
 
-def show_subtitles(url, current):
-    """Once this stream runs, turn Greek subtitles on for foreign sound and off for Greek sound."""
+def prefer_greek(url, current):
+    """Once this stream runs: Greek subtitles for foreign sound, or Greek sound where there are none."""
+    subtitles, sound = (ADDON.getSetting(x) != 'false' for x in ('subtitles', 'greek_sound'))
+    if not (subtitles or sound):
+        return
     monitor, player = xbmc.Monitor(), xbmc.Player()
     for _ in range(60):
         if monitor.waitForAbort(1) or not current():
@@ -315,16 +318,18 @@ def show_subtitles(url, current):
     # Kodi's JSON-RPC names the language of the running audio track. xbmc.Player only lists them.
     # The player is number 1, or 0 after a title that failed to open.
     number = next((x['playerid'] for x in rpc('Player.GetActivePlayers') if x['type'] == 'video'), 1)
-    answer = rpc('Player.GetProperties', playerid=number, properties=['currentaudiostream', 'subtitles'])
+    answer = rpc('Player.GetProperties', playerid=number, properties=['currentaudiostream', 'subtitles', 'audiostreams'])
     audio = (answer.get('currentaudiostream') or {}).get('language') or ''
-    tracks = answer.get('subtitles') or []
-    index = magenta.greek_subtitles(audio, [x.get('language') or '' for x in tracks])
+    text = magenta.greek_track(audio, answer.get('subtitles') or []) if subtitles else None
+    voice = magenta.greek_track(audio, answer.get('audiostreams') or []) if sound else None
     if not current():
         return
-    if index is not None:
-        player.setSubtitleStream(tracks[index]['index'])
+    if text is not None:
+        player.setSubtitleStream(text)
         player.showSubtitles(True)
-    elif audio.lower() in magenta.GREEK:
+    elif voice is not None:
+        player.setAudioStream(voice)
+    if subtitles and (text is None and voice is not None or audio.lower() in magenta.GREEK):
         player.showSubtitles(False)
 
 
@@ -376,8 +381,7 @@ def play(handle, guid, programme=None, start=0, film=None):
         item.setSubtitles(api.save_subtitles(stream['subtitles']))
     mark = window.getProperty(NOW)
     xbmcplugin.setResolvedUrl(handle, True, item)
-    if ADDON.getSetting('subtitles') != 'false':
-        show_subtitles(stream['url'], lambda: window.getProperty(NOW) == mark)
+    prefer_greek(stream['url'], lambda: window.getProperty(NOW) == mark)
 
 
 def run(handle, query):

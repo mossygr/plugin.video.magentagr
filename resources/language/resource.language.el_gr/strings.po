@@ -24,6 +24,14 @@ msgctxt "#30004"
 msgid "Turns Greek subtitles on when the sound is foreign, and off when it is Greek."
 msgstr "Ανοίγει τους ελληνικούς υπότιτλους όταν ο ήχος είναι ξένος και τους κλείνει όταν είναι ελληνικός."
 
+msgctxt "#30005"
+msgid "Greek sound where there are no subtitles"
+msgstr "Ελληνικός ήχος όταν δεν υπάρχουν υπότιτλοι"
+
+msgctxt "#30006"
+msgid "If the sound is foreign and there are no Greek subtitles, picks the Greek sound where it exists."
+msgstr "Αν ο ήχος είναι ξένος και δεν υπάρχουν ελληνικοί υπότιτλοι, διαλέγει τον ελληνικό ήχο όπου υπάρχει."
+
 msgctxt "#30010"
 msgid "Best for this device"
 msgstr "Η καλύτερη για τη συσκευή"

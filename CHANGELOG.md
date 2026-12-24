@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (2026-12-24)
+
+- Picks the Greek sound of a foreign channel that has no Greek subtitles. It has its own setting.
+
 ## 0.5.0 (2026-12-24)
 
 First version in its own repository.

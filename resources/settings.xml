@@ -21,6 +21,11 @@
           <default>true</default>
           <control type="toggle"/>
         </setting>
+        <setting id="greek_sound" type="boolean" label="30005" help="30006">
+          <level>0</level>
+          <default>true</default>
+          <control type="toggle"/>
+        </setting>
       </group>
     </category>
   </section>
