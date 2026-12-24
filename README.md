@@ -24,12 +24,11 @@
 
 ## Εγκατάσταση
 
-1. Φτιάξε το zip από τον φάκελο του κώδικα:
-   ```
-   git archive --format=zip --prefix=plugin.video.magentagr/ -o ../plugin.video.magentagr.zip HEAD
-   ```
+1. Κατέβασε το `plugin.video.magentagr-….zip` από τα [Releases](https://github.com/mossygr/plugin.video.magentagr/releases/latest). Μην το αποσυμπιέσεις και μην πάρεις το «Source code».
 2. Στο Kodi: Ρυθμίσεις → Πρόσθετα → Εγκατάσταση από αρχείο zip. Την πρώτη φορά το Kodi ζητά να επιτρέψεις τις άγνωστες πηγές.
 3. Άνοιξε Πρόσθετα → Πρόσθετα βίντεο → MagentaTV GR.
+
+Αναλυτικά με φωτογραφίες: [οδηγός για κάθε συσκευή](https://mossygr.github.io/posts/magentatv-kodi/).
 
 ## Σύνδεση
 
@@ -66,3 +65,5 @@
 Unofficial Kodi add-on for **your own** Greek MagentaTV subscription: live channels, 7-day replay, start-over, films, series, search and automatic Greek subtitles. You sign in by scanning a QR code with the Telekom app, and no password is requested or stored. Rentals and purchases are never listed or opened. Nothing is downloaded and content protection is not bypassed: Widevine decrypts with the licence that the service issues to your subscription.
 
 Requires Kodi 21 or newer, InputStream Adaptive and Widevine. Installs on Windows, Android, macOS and Linux, but has only been tested on a Raspberry Pi 4 with Debian 13. The menus are in Greek. Not affiliated with or approved by Deutsche Telekom, COSMOTE TELEKOM or MagentaTV.
+
+Install: download `plugin.video.magentagr-….zip` from [Releases](https://github.com/mossygr/plugin.video.magentagr/releases/latest), do not unpack it, and choose Install from zip file in Kodi. [Step by step guide with photos](https://mossygr.github.io/en/posts/magentatv-kodi/).
