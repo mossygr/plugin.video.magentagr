@@ -280,15 +280,17 @@ def vod(handle, query):
 def picture_height():
     try:
         throttled = subprocess.run(['vcgencmd', 'get_throttled'], capture_output=True, text=True, timeout=3).stdout.strip()
-    except FileNotFoundError:
-        throttled = None  # not a Raspberry Pi
+    except (FileNotFoundError, PermissionError, NotImplementedError):
+        throttled = None  # not a Raspberry Pi. Android refuses and Windows does not find the command
     except (OSError, subprocess.SubprocessError):
         throttled = ''
     return magenta.best_height(throttled, ADDON.getSetting('quality'))
 
 
 def widevine_ready():
-    """Offer to install Widevine where it is missing. An installed module is left as it is."""
+    """Offer to install Widevine where it is missing. An installed module is left as it is, and Android has its own."""
+    if xbmc.getCondVisibility('System.Platform.Android'):
+        return True
     if any(Path(xbmcvfs.translatePath('special://home/cdm')).glob('*widevinecdm*')):
         return True
     import inputstreamhelper

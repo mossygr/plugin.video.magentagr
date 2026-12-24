@@ -418,6 +418,7 @@ class Menu(unittest.TestCase):
         self.home = Path(folder.name)
         (self.home / 'cdm').mkdir()
         self.settings, self.props = {}, {}
+        self.android, self.no_command = False, FileNotFoundError
         self.api = Mock()
         self.api.play.return_value = dict(title='ΕΡΤ1', kind='live', url='https://x/a.mpd', lock={'id': 'L'}, license='L?',
                                           subtitles=[])
@@ -431,13 +432,13 @@ class Menu(unittest.TestCase):
         helper.Helper().check_inputstream.return_value = False
         addon = Mock(getAddonInfo=lambda k: str(ROOT if k == 'path' else self.home),
                      getSetting=lambda k: self.settings.get(k, ''))
-        self.kodi = Mock()
+        self.kodi = Mock(getCondVisibility=lambda text: self.android and text == 'System.Platform.Android')
         fake = dict(xbmc=self.kodi, xbmcgui=gui, xbmcplugin=plugin, xbmcaddon=Mock(Addon=lambda: addon),
                     xbmcvfs=Mock(translatePath=lambda p: p.replace('special://home', str(self.home))),
                     inputstreamhelper=helper)
         space = {'__name__': 'main'}
         with patch.dict(sys.modules, fake), patch.object(magenta, 'Client', return_value=self.api), \
-                patch('subprocess.run', side_effect=FileNotFoundError):
+                patch('subprocess.run', side_effect=self.no_command):
             exec(compile((ROOT / 'main.py').read_text(encoding='utf-8'), 'main.py', 'exec'), space)
             self.prefer_greek, space['prefer_greek'] = space['prefer_greek'], Mock()
             space['run'](1, dict(parse_qsl(query)))
@@ -528,6 +529,14 @@ class Menu(unittest.TestCase):
                 showSubtitles=lambda on: calls.append(('show', on)))
             self.prefer_greek('https://x/a.mpd', lambda: True)
             self.assertEqual(calls, expected)
+
+    def test_android_has_its_own_widevine(self):
+        self.android, self.no_command = True, PermissionError
+        self.open('action=play&channel=X1')
+        handle, good, item = self.plugin.setResolvedUrl.call_args.args
+        self.assertTrue(good)
+        self.helper.Helper().check_inputstream.assert_not_called()
+        self.assertEqual(dict(c.args for c in item.setProperty.call_args_list)['inputstream.adaptive.chooser_resolution_max'], '1080p')
 
     def test_missing_widevine(self):
         self.open('action=play&channel=X1')

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 (2026-12-24)
+
+- Installs on Windows, Android, macOS and Linux. Only the Raspberry Pi has been tested.
+
 ## 0.5.1 (2026-12-24)
 
 - Picks the Greek sound of a foreign channel that has no Greek subtitles. It has its own setting.
